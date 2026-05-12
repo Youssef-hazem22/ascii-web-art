@@ -24,3 +24,29 @@ go run .
 ```
 
 **3. Open your browser**
+http://localhost:8080
+
+**4. Generate ASCII art**
+- Enter your text in the input field
+- Select a banner style (standard, shadow, or thinkertoy)
+- Click **Generate**
+
+## Project Structure
+ascii-art-web/
+├── ascii/          # Core ASCII generation logic
+│   └── ascii.go
+├── banners/        # Banner font files
+│   ├── standard.txt
+│   ├── shadow.txt
+│   └── thinkertoy.txt
+├── templates/      # HTML templates
+│   └── index.html
+├── main.go         # HTTP server & route handlers
+└── go.mod
+
+## API Endpoints
+
+| Method | Route      | Description                        |
+|--------|------------|------------------------------------|
+| GET    | `/`        | Serves the main HTML page          |
+| POST   | `/ascii`   | Accepts text + banner, returns art |
