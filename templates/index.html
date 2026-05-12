@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<head>
+    <title>ASCII Art Web</title>
+
+</head>
+<body>
+    <style>
+        body {
+  display: flex;
+  flex-direction: column;   
+  justify-content: center;  
+  align-items: center;      
+  height: 100vh;            
+  background-color: #0f0f0f;
+  color: #00ff88;
+        }
+    </style>
+
+
+<form method="POST" action="/ascii" >
+    <h1>ASCII Art Generator</h1><br><br>
+    <textarea style="background: #0f0f0f; color: #00ff88;"type="text"  placeholder="text" width="20vh" name="text" value="{{.Text}}" >{{.Text}}</textarea>
+    
+
+    <select style="background: #0f0f0f; color: #00ff88;" name="banner">
+
+        <option value="standard">standard</option>
+        <option value="shadow">shadow</option>
+        <option value="thinkertoy">thinkertoy</option>
+    </select>
+    <button style="background: #0f0f0f; color: #00ff88;" type="submit">Generate</button>
+</form>
+
+{{if .Result}}
+<pre style="margin-top:30px;">
+{{.Result}}</pre>
+{{end}}
+
+</body>
+</html>
